@@ -12,18 +12,21 @@ export class MikroCompare {
    * @example
    * mikrocompare.is('abc', 'abc'); // true
    */
-  public is(value: string | number, reference: string | number) {
+  public is(value: unknown, reference: unknown) {
     return value === reference;
   }
 
   /**
-   * @description Checks if the value is defined.
+   * @description Checks whether the provided value is defined, meaning it is not null or undefined.
+   * Pass `reference` as false to check that the value is NOT defined instead.
    * @example
    * mikrocompare.exists('abc', true); // true
+   * mikrocompare.exists(undefined, false); // true
+   * mikrocompare.exists(0, true); // true
    */
-  public exists(value: string, reference: boolean) {
-    const coercedValue = !!value;
-    return reference ? coercedValue : !coercedValue;
+  public exists(value: unknown, reference: boolean) {
+    const isDefined = value !== null && value !== undefined;
+    return reference ? isDefined : !isDefined;
   }
 
   /**
@@ -70,9 +73,7 @@ export class MikroCompare {
    * mikrocompare.contains(['something here', 'a DarK day was ahead', 'heroic laziness'], 'dark', true); // false (case-sensitive)
    */
   public contains(values: string[], reference: string, isCaseSensitive = false) {
-    return (
-      values.filter((value: string) => this.includes(value, reference, isCaseSensitive)).length > 0
-    );
+    return values.some((value: string) => this.includes(value, reference, isCaseSensitive));
   }
 
   /**

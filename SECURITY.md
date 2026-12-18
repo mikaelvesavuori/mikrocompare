@@ -6,8 +6,9 @@ These versions of `mikrocompare` are currently being supported with security upd
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.x.x   | :white_check_mark: |
+| 2.x.x   | :white_check_mark: |
+| 1.x.x   | :x:                |
 
 ## Reporting a Vulnerability
 
-It's unclear to me if any user can add a security advisory report. If you can, do it! Else reach out with a regular issue. Try to limit the amount of detail since the communication is public. I will then reach out so we can have a private conversation. Please prepare proof of the security vulnerability, and ideally a mitigation strategy.
+Please report vulnerabilities privately using [GitHub's private vulnerability reporting](https://github.com/mikaelvesavuori/mikrocompare/security/advisories/new) for this repository. If that is not available to you, open a regular issue asking for a private channel without disclosing any details publicly. I will then reach out so we can continue the conversation privately. Please prepare proof of the security vulnerability, and ideally a mitigation strategy.

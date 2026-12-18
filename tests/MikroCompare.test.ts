@@ -23,20 +23,42 @@ test('It should do a positive "exists" comparison', () => {
   expect(result).toBe(expected);
 });
 
-test('It should do a undefined "exists" comparison', () => {
+test('It should do a falsy-but-defined "exists" comparison', () => {
   const expected = true;
 
-  // @ts-ignore
-  const result = compare.exists(false, false);
+  const result = compare.exists(false, true);
+
+  expect(result).toBe(expected);
+});
+
+test('It should do a zero-valued "exists" comparison', () => {
+  const expected = true;
+
+  const result = compare.exists(0, true);
+
+  expect(result).toBe(expected);
+});
+
+test('It should do a null "exists" comparison', () => {
+  const expected = true;
+
+  const result = compare.exists(null, false);
+
+  expect(result).toBe(expected);
+});
+
+test('It should do an undefined "exists" comparison', () => {
+  const expected = true;
+
+  const result = compare.exists(undefined, false);
 
   expect(result).toBe(expected);
 });
 
 test('It should do a negative "exists" comparison', () => {
-  const expected = true;
+  const expected = false;
 
-  // @ts-ignore
-  const result = compare.exists(undefined, false);
+  const result = compare.exists(undefined, true);
 
   expect(result).toBe(expected);
 });
